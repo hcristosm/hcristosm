@@ -11,10 +11,11 @@ Geólogo pela UNICAMP · Mestre em Geociências pelo IG-UNICAMP
 
 [GitHub](https://github.com/hcristosm) · [LinkedIn](https://www.linkedin.com/in/mateus-leptokarydis/) · [Lattes](https://lattes.cnpq.br/4735526517901649) · [ORCID](https://orcid.org/0009-0000-5877-5763) · [Email](mailto:hcristosm@gmail.com)
 
-Geólogo que ficou curioso com código. Já mapeei área de risco geológico em campo, e hoje a maior parte do meu tempo vai para dois projetos irmãos feitos com os dados públicos de risco do Brasil:
+Geólogo que ficou curioso com código. Já mapeei área de risco geológico em campo, e hoje a maior parte do meu tempo vai para projetos feitos com os dados públicos de risco do Brasil:
 
-- **[ORCA](https://github.com/hcristosm/ORCA)** mostra no mesmo mapa os setores de risco geológico e a chuva que caiu sobre eles, atualizado todo dia. [Dashboard ao vivo](https://hcristosm.github.io/ORCA/).
-- **[BELUGA](https://github.com/hcristosm/BELUGA)** reúne os mapeamentos de risco que estados e prefeituras fazem por conta própria numa base padronizada, para o ORCA enxergar além do levantamento federal.
+- **[ORCA](https://github.com/hcristosm/ORCA)** mostra no mesmo mapa os setores de risco geológico e a chuva sobre eles. [Dashboard ao vivo](https://hcristosm.github.io/ORCA/).
+- **[BELUGA](https://github.com/hcristosm/BELUGA)** reúne num só lugar os mapeamentos de risco feitos por estados e prefeituras, ao lado dos da CPRM/SGB.
+- **[KRILL](https://github.com/hcristosm/KRILL)** é o esqueleto que eles têm em comum: gerar dados, conferir e publicar sem servidor e sem perder o que já está no ar.
 
 ## sobre
 
@@ -24,31 +25,40 @@ Escrevo quase tudo em Python. No lado geo, GeoPandas e GeoPackage sobre dado pú
 
 Programo com agentes de LLM quase todo dia. O Claude Code escreve boa parte do código, e o Cline rodando modelos locais como o Qwen2.5-Coder pelo Ollama cuida das edições repetitivas. Eu trago o problema, o conhecimento do domínio e as decisões, escrevo a especificação e as restrições, depois leio o diff e rodo os testes antes de qualquer commit, e mudo de rumo quando o resultado não bate com o que o dado diz. Ainda erro desse jeito. Prefiro contar como o código foi escrito a deixar você supor, e se alguma coisa nestes repositórios estiver quebrada, a responsabilidade é minha de qualquer forma.
 
-## risco geológico: ORCA e BELUGA
+## risco geológico: ORCA, BELUGA e KRILL
 
-A CPRM/SGB, o Serviço Geológico do Brasil, publica setores de risco geológico para muitos municípios, mas não para todos. Muitas cidades têm o próprio mapeamento, feito pela defesa civil, por um órgão estadual ou por um instituto de pesquisa, cada um num formato. O BELUGA junta esses mapeamentos aos da CPRM num esquema único, e o ORCA cruza os setores com a chuva.
+A CPRM/SGB, o Serviço Geológico do Brasil, publica setores de risco geológico para muitos municípios, mas não para todos. Muitas cidades têm o próprio mapeamento, feito pela defesa civil, por um órgão estadual ou por um instituto de pesquisa, cada um num formato. O BELUGA junta esses mapeamentos aos da CPRM num esquema único, e o ORCA cruza os setores com a chuva. O que muda com frequência (fontes, contagens, telas, versões) fica no README de cada projeto; aqui fica o porquê.
 
 <samp>CPRM/SGB + mapeamentos estaduais e municipais → BELUGA → ORCA → chuva sobre cada setor, num mapa</samp>
 
-**[ORCA](https://github.com/hcristosm/ORCA)** &nbsp;·&nbsp; *Open Risk and Catastrophe Aggregator* &nbsp;·&nbsp; <samp>python, geopandas, leaflet, github actions</samp> &nbsp;·&nbsp; [dashboard ao vivo](https://hcristosm.github.io/ORCA/)
+**[ORCA](https://github.com/hcristosm/ORCA)** &nbsp;·&nbsp; *Open Risk and Catastrophe Aggregator* &nbsp;·&nbsp; <samp>python, geodados, javascript, github pages</samp> &nbsp;·&nbsp; [dashboard ao vivo](https://hcristosm.github.io/ORCA/)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./orca-dark.svg">
   <img align="right" src="./orca-light.svg" alt="Uma orca em ASCII nadando">
 </picture>
 
-Mostrar onde está chovendo forte sobre um setor de risco geológico conhecido, juntando num só mapa duas informações públicas que quase nunca aparecem juntas. O ORCA soma a chuva recente e a prevista sobre cada setor e destaca os que passam de um limiar que você escolhe, com referências de limiares usados por defesas civis. Um pipeline em Python atualiza os dados todo dia e gera arquivos estáticos; o dashboard roda direto no navegador, sem servidor, e se instala como app no celular, onde responde se o lugar em que você está pode entrar em alerta. A chuva é modelada, não medida em pluviômetro: o ORCA serve para acompanhar e estudar, não substitui o alerta oficial.
+Mostrar onde está chovendo forte sobre um setor de risco geológico conhecido, juntando num só mapa duas informações públicas que quase nunca aparecem juntas. O ORCA lê os setores do BELUGA, soma a chuva sobre cada um e destaca os que passam de um limiar que você escolhe. Os dados são atualizados automaticamente e o dashboard roda direto no navegador, sem servidor. A chuva é modelada, não medida em pluviômetro: o ORCA serve para acompanhar e estudar, não substitui o alerta oficial.
 
-**[BELUGA](https://github.com/hcristosm/BELUGA)** &nbsp;·&nbsp; *Brazilian External Landslide & Unmapped Geohazard Archive* &nbsp;·&nbsp; <samp>python, geopandas, yaml</samp>
+**[BELUGA](https://github.com/hcristosm/BELUGA)** &nbsp;·&nbsp; *Brazilian External Landslide & Unmapped Geohazard Archive* &nbsp;·&nbsp; <samp>python, geodados, dados abertos</samp>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./beluga-dark.svg">
   <img align="right" src="./beluga-light.svg" alt="Uma beluga em ASCII nadando">
 </picture>
 
-Fazer os mapeamentos de risco produzidos fora da CPRM, por estados e prefeituras, poderem ser usados junto com os dela. O BELUGA mantém um catálogo dessas fontes, com o órgão, o formato de acesso e a licença de cada uma, coleta as que têm dado aberto e padroniza os setores num esquema comum, guardando a origem de cada um. Setor que coincide com um da CPRM é marcado, não descartado, e as diferenças entre os produtos ficam registradas. A coleta respeita os servidores públicos de onde lê, e uma fonte que falha não encolhe a base em silêncio. A base cresce a cada fonte nova e foi feita para alimentar o ORCA.
+Fazer os mapeamentos de risco produzidos fora da CPRM, por estados e prefeituras, poderem ser usados junto com os dela. O BELUGA mantém um catálogo dessas fontes, coleta as que têm dado aberto e padroniza os setores num esquema comum, guardando a origem de cada um, e publica tudo sob um contrato de dados versionado para quem quiser usar, o ORCA incluído. A coleta respeita os servidores públicos de onde lê, e uma fonte que falha não encolhe a base em silêncio.
 
 Se você conhece um mapeamento de risco aberto de um estado ou de uma prefeitura, é a coisa mais útil que pode me mandar: abra uma issue no [BELUGA](https://github.com/hcristosm/BELUGA/issues) ou siga o [guia para adicionar uma fonte](https://github.com/hcristosm/BELUGA/blob/main/CONTRIBUTING.md).
+
+**[KRILL](https://github.com/hcristosm/KRILL)** &nbsp;·&nbsp; *Kit for Reproducible, Interoperable & Lightweight Layouts* &nbsp;·&nbsp; <samp>python, github actions, template</samp>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./krill-dark.svg">
+  <img align="right" src="./krill-light.svg" alt="Um krill em ASCII nadando">
+</picture>
+
+O que sustenta os dois de baixo, como o krill na cadeia das baleias. É um modelo de projeto, sem nada de geologia: um pipeline em Python que gera arquivos estáticos e os publica no GitHub Pages, com cliente HTTP que aguenta fonte instável e uma guarda que recusa publicar menos do que já está no ar. Ela existe porque, mais de uma vez, um deploy apagou o site e terminou como se tivesse dado certo. Serve de base para os meus projetos de dados e para quem quiser começar um igual.
 
 ## outros projetos
 

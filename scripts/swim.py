@@ -90,6 +90,7 @@ class Animal:
     material: callable = field(default=None)
     bob: float = 0.02                 # quanto o corpo sobe e desce com a batida
     pitch: float = 0.03               # quanto o corpo inclina com a batida
+    legs: list = field(default_factory=list)  # pares extras: (base, direção, semi-eixos, fase, batida)
 
 
 def spine_wave(a, x, ph):
@@ -115,6 +116,12 @@ def parts(a, ph):
         dd = rot_z(tilt) @ np.array([d[0], d[1], d[2] * s])
         B = frame_basis(dd, rot_z(tilt) @ np.array([1.0, 0, 0]))
         out.append(("fluke", np.array([base[0], base[1], base[2] * s]), B, np.array(r)))
+    for base, d, r, fase, batida in a.legs:
+        ang = batida * math.sin(2 * math.pi * ph + fase)
+        for s in (1, -1):
+            dd = rot_z(ang) @ np.array([d[0], d[1], d[2] * s])
+            B = frame_basis(dd, np.array([1.0, 0, 0]))
+            out.append(("pec", np.array([base[0], base[1], base[2] * s]) + B[0] * r[0] * 0.9, B, np.array(r)))
     if a.dorsal:
         base, d, r = a.dorsal
         B = frame_basis(np.array(d), np.array([1.0, 0, 0]))
@@ -211,7 +218,33 @@ BELUGA = Animal(
     material=beluga_material,
 )
 
-ANIMALS = {"humpback": HUMPBACK, "orca": ORCA, "beluga": BELUGA}
+def krill_material(p, part):
+    x, y, z = p[..., 0], p[..., 1], p[..., 2]
+    # olho composto, grande e escuro, dos dois lados da cabeça
+    eye = (((x - 0.47) / 0.095) ** 2 + ((y - 0.05) / 0.095) ** 2 < 1) & (np.abs(z) > 0.06) & (part == 0)
+    return np.where(eye, WHITE, DARK)
+
+
+# o krill não ondula como um cetáceo: o corpo fica quase reto e quem nada são as patas do abdome
+# (pleópodes), batendo em onda da cauda para a cabeça. As antenas longas apontam para a frente.
+KRILL = Animal(
+    spine=np.array([(0.60, 0.00, 0.03), (0.52, 0.01, 0.11), (0.38, 0.03, 0.165), (0.18, 0.04, 0.175),
+                    (0.00, 0.02, 0.155), (-0.20, -0.01, 0.135), (-0.40, -0.05, 0.11), (-0.58, -0.10, 0.085),
+                    (-0.74, -0.15, 0.06), (-0.84, -0.19, 0.04)]),
+    scale_yz=(1.0, 0.8),
+    blobs=[((0.47, 0.05, 0.08), (0.09, 0.09, 0.07)), ((0.47, 0.05, -0.08), (0.09, 0.09, 0.07))],
+    pecs=((0.52, 0.02, 0.03), (1.0, 0.10, 0.30), (0.24, 0.012, 0.012)),     # antenas
+    flukes=((-0.87, -0.20, 0.02), (-0.75, -0.25, 1.0), (0.13, 0.025, 0.06)),  # leque da cauda
+    dorsal=((0.54, 0.03, 0.0), (1.0, 0.45, 0.0), (0.27, 0.013, 0.013)),      # a outra antena
+    amp=0.015, wavenum=1.0, flap=0.06,
+    material=krill_material, bob=0.03, pitch=0.02,
+    legs=[((x, -0.13 - 0.012 * i, 0.05), (-0.25, -1.0, 0.25), (0.09, 0.016, 0.016), 1.1 * i, 0.45)
+          for i, x in enumerate((-0.42, -0.30, -0.18, -0.06, 0.06))]          # pleópodes, em onda
+         + [((x, -0.15, 0.06), (0.35, -1.0, 0.35), (0.10, 0.014, 0.014), 0.0, 0.08)
+            for x in (0.18, 0.28, 0.38)],                                     # patas do cesto de filtrar
+)
+
+ANIMALS = {"humpback": HUMPBACK, "orca": ORCA, "beluga": BELUGA, "krill": KRILL}
 VIEW_YAW, VIEW_ELEV = -0.80, 0.22  # três quartos de frente: cabeça para a direita, vindo para a câmera
 
 

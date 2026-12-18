@@ -47,6 +47,13 @@ SCENES = {
                                    "w0": "#6e7781", "w1": "#8c959f", "w2": "#afb8c1"}}),
     "beluga": dict(cols=73, rows=25, x_range=(-0.95, 0.95), y_center=0.05, period=2.2, n=32,
                    bubbles=7, white_ink=(0.22, 0.62)),
+    # krill é rosado e translúcido: o corpo em salmão e os olhos quase pretos
+    "krill": dict(cols=73, rows=25, x_range=(-0.95, 0.95), y_center=0.02, period=1.0, n=32,
+                  bubbles=7, white_ink=(0.75, 0.25),
+                  colors={"dark": {"d0": "#c4432b", "d1": "#ec6547", "d2": "#ff9b80", "d3": "#ffcdbf",
+                                   "w0": "#1f2328", "w1": "#32383f", "w2": "#59636e"},
+                          "light": {"d0": "#6e1606", "d1": "#a40e26", "d2": "#d1242f", "d3": "#fa4549",
+                                    "w0": "#010409", "w1": "#1f2328", "w2": "#32383f"}}),
 }
 STROKES = 2  # batidas de cauda por volta da animação
 
