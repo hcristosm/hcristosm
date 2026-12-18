@@ -58,7 +58,7 @@ Se você conhece um mapeamento de risco aberto de um estado ou de uma prefeitura
   <img align="right" src="./krill-light.svg" alt="Um krill em ASCII nadando">
 </picture>
 
-O que sustenta os dois de baixo, como o krill na cadeia das baleias. É um modelo de projeto, sem nada de geologia: um pipeline em Python que gera arquivos estáticos e os publica no GitHub Pages, com cliente HTTP que aguenta fonte instável e uma guarda que recusa publicar menos do que já está no ar. Ela existe porque, mais de uma vez, um deploy apagou o site e terminou como se tivesse dado certo. Serve de base para os meus projetos de dados e para quem quiser começar um igual.
+O que sustenta os outros dois por baixo, como o krill na cadeia das baleias. É um modelo de projeto, sem nada de geologia: um pipeline em Python que gera arquivos estáticos e os publica no GitHub Pages, com cliente HTTP que aguenta fonte instável e uma guarda que recusa publicar menos do que já está no ar. Ela existe porque, mais de uma vez, um deploy apagou o site e terminou como se tivesse dado certo. Serve de base para os meus projetos de dados e para quem quiser começar um igual.
 
 ## outros projetos
 
