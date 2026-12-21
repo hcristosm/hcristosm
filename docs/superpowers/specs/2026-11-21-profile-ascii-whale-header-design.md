@@ -57,3 +57,12 @@ Um header que chame a atenção e não pareça um perfil padrão de emojis e tex
 
 - O header passa a ser **só a jubarte**, na largura da coluna do README (grade de 184×61 a 7,5 px, cerca de 830 px), com o enquadramento fechado em volta dela. O nome vira título em markdown logo abaixo, seguido da formação ("Geólogo pela UNICAMP · Mestre em Geociências pelo IG-UNICAMP"), em texto comum.
 - Sem texto dentro da imagem, o header é o mesmo nas duas línguas: `header-dark.svg` e `header-light.svg`. Os arquivos `header-en-*` saíram.
+
+## Jubarte refeita: mais leve e mais fiel (2026-12-21)
+
+- **O header travava a página.** Medido no Chromium headless, com o SVG num `<img>`: 211% de CPU e 3 fps. A causa principal era animar `opacity` em 40 quadros, que o navegador compõe todos o tempo todo. Trocar por `visibility` já devolvia os 60 fps; com a grade menor ficou em cerca de 22% de CPU.
+- **Grade de 184×61 para 132×38** (menos da metade das células), com fonte de 10,4 px no lugar de 7,5 e a mesma largura. Uma batida de 3,2 s em 32 quadros: 10 por segundo, antes 7. O arquivo caiu de 647 para 256 KB.
+- **Anatomia:** corpo pelo perfil dorso/ventre (cabeça chata, garganta cheia, pedúnculo fino) no lugar dos cones; tubérculos no rostro; linha da boca caindo até o olho; pregas ventrais; peitorais com um terço do corpo e a borda ondulada; dorsal em gancho; cauda enflechada com entalhe. Câmera mais de lado (`view`), para o comprimento aparecer.
+- **Contorno por formato:** nas células da borda o caractere é o que mais se parece com o pedaço da silhueta (`d b P 9 a _ "`), em vez de sair só do brilho. É o que segura o detalhe na grade grossa.
+- Quem pede menos movimento no sistema (`prefers-reduced-motion`) vê a baleia parada.
+- Orca, beluga e krill não mudaram: as opções novas são da cena e do animal.

@@ -31,7 +31,7 @@ def test_svg_is_static_and_transparent(path):
     assert "<script" not in svg and "@import" not in svg
     assert "https://" not in svg and "http://" not in svg.replace("http://www.w3.org/2000/svg", "")
     assert "<rect" not in svg  # sem painel: o fundo é o da página
-    assert len(svg.encode()) < 1024 * 1024
+    assert len(svg.encode()) < 300 * 1024
     assert svg.count('<g class="fr"') == SC["n"]
     assert "<title>" in svg
 
@@ -56,8 +56,9 @@ def test_frames_are_deterministic(frame0):
 
 @pytest.mark.parametrize("theme", aa.THEMES)
 def test_committed_header_matches_generator(frame0, theme):
-    """Confere o primeiro quadro; gerar os 40 leva alguns minutos (python3 scripts/make_header.py)."""
-    expected = "".join(aa.line_svg(line, 2, aa.LLH + r * aa.LLH, theme) for r, line in enumerate(frame0))
+    """Confere o primeiro quadro; gerar todos leva cerca de meio minuto (python3 scripts/make_header.py)."""
+    _, cw, lh = aa.font(SC)
+    expected = "".join(aa.line_svg(line, 2, lh + r * lh, theme, cw) for r, line in enumerate(frame0))
     assert frames_of(FILES[theme])[0] == f'<g class="fr" style="animation-delay:0.000s">{expected}</g>'
 
 
@@ -65,3 +66,15 @@ def test_whale_fits_the_frame(frame0):
     body = [(r, c) for r, line in enumerate(frame0) for c, cell in enumerate(line) if cell[2] and cell[2][0] in "dw"]
     assert body
     assert all(0 < r < SC["rows"] - 1 and 0 < c < SC["cols"] - 1 for r, c in body)
+
+
+@pytest.mark.parametrize("path", FILES.values(), ids=lambda p: p.name)
+def test_hidden_frames_are_not_painted(path):
+    """Com opacity o navegador compõe todos os quadros o tempo todo, e a página travava (2 núcleos, 3 fps)."""
+    css = path.read_text().split("</style>")[0]
+    assert "visibility: hidden" in css and "opacity" not in css
+    assert "prefers-reduced-motion" in css
+
+
+def test_eye_is_drawn(frame0):
+    assert sum(cell[2] == "eye" for line in frame0 for cell in line) == 1
