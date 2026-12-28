@@ -1,4 +1,4 @@
-"""Jubarte, orca e beluga em 3D nadando, renderizadas por raymarching num campo de distância (SDF).
+"""Jubarte, orca, beluga, krill e vaquita em 3D nadando, renderizadas por raymarching num campo de distância (SDF).
 
 Cada animal é uma coluna de cones arredondados mais elipsoides (cabeça, nadadeiras, cauda, dorsal);
 a jubarte, a maior, usa o perfil real do corpo e o contorno de cada nadadeira. Tudo fica
@@ -198,7 +198,7 @@ def sdf(a, p, ph, fins):
     return dist, p, part
 
 
-# ---------- os três animais ----------
+# ---------- os animais ----------
 # Proporções da jubarte: cabeça chata com quase um terço do corpo, garganta cheia, dorso que cai
 # depois da corcova, pedúnculo fino, peitorais com um terço do comprimento e cauda larga com entalhe.
 HUMPBACK_PROFILE = smooth_profile([
@@ -332,7 +332,55 @@ KRILL = Animal(
             for x in (0.18, 0.28, 0.38)],                                     # patas do cesto de filtrar
 )
 
-ANIMALS = {"humpback": HUMPBACK, "orca": ORCA, "beluga": BELUGA, "krill": KRILL}
+
+# a vaquita é a menor das toninhas: corpo curto e cheio, cabeça redonda sem bico, dorsal alta e
+# triangular, peitorais grandes para o tamanho. A marca dela é o anel escuro no olho e os lábios escuros.
+VAQUITA_PROFILE = smooth_profile([
+    (0.88, 0.010, -0.100, 0.060), (0.85, 0.090, -0.150, 0.120), (0.76, 0.165, -0.190, 0.170),
+    (0.60, 0.215, -0.225, 0.205), (0.38, 0.250, -0.255, 0.235), (0.12, 0.265, -0.260, 0.240),
+    (-0.14, 0.240, -0.225, 0.205), (-0.38, 0.170, -0.155, 0.145), (-0.58, 0.100, -0.095, 0.085),
+    (-0.74, 0.058, -0.055, 0.050), (-0.86, 0.038, -0.038, 0.035)])
+
+
+def vaquita_material(p, part):
+    x, y, z = p[..., 0], p[..., 1], p[..., 2]
+    body = part == 0
+    eye = body & (((x - 0.62) / 0.070) ** 2 + ((y - 0.055) / 0.055) ** 2 < 1) & (np.abs(z) > 0.05)
+    # os lábios sobem no canto, como um sorriso
+    lips = body & (np.abs(y + 0.060 - 0.40 * np.clip(0.84 - x, 0, 1) ** 1.5) < 0.028) & (x > 0.72)
+    belly = body & (y < -0.11 + 0.04 * np.clip(-x, 0, 1)) & (x > -0.60)
+    return np.where(eye | lips, INK, np.where(belly, WHITE, DARK))
+
+
+def vaquita_pec(u):
+    tip = np.sqrt(np.clip(1 - u ** 4, 0, 1))
+    mid = -0.07 * u ** 2
+    return mid + 0.070 * tip, mid - 0.065 * tip, 0.018 - 0.009 * u
+
+
+def vaquita_fluke(u):
+    return 0.08 - 0.20 * u ** 1.4, -0.035 - 0.105 * u - 0.03 * np.sin(math.pi * u) ** 2, 0.016 - 0.010 * u
+
+
+def vaquita_dorsal(u):
+    # alta e triangular, com a ponta um pouco para trás
+    return 0.200 - 0.25 * u, -0.150 + 0.065 * u, 0.028 - 0.016 * u
+
+
+VAQUITA = Animal(
+    spine=VAQUITA_PROFILE, profile=True,
+    scale_yz=(1.0, 1.0),
+    blobs=[],
+    pecs=((0.42, -0.14, 0.16), (-0.50, -0.60, 0.60), (0.30, 0, 0)),
+    flukes=((-0.86, 0.0, 0.0), (-0.10, 0.0, 1.0), (0.26, 0, 0)),
+    dorsal=((-0.02, 0.20, 0.0), (-0.35, 1.0, 0.0), (0.30, 0, 0)),
+    amp=0.12, wavenum=2.4, flap=0.12,
+    material=vaquita_material,
+    planforms={"pec": vaquita_pec, "fluke": vaquita_fluke, "dorsal": vaquita_dorsal},
+    view=(-0.70, 0.14),
+)
+
+ANIMALS = {"humpback": HUMPBACK, "orca": ORCA, "beluga": BELUGA, "krill": KRILL, "vaquita": VAQUITA}
 
 
 def render(a, ph, cols, rows, x_range, y_range, ss=(3, 2)):

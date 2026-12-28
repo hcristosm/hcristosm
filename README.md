@@ -17,6 +17,8 @@ Geólogo que ficou curioso com código. Já mapeei área de risco geológico em 
 - **[BELUGA](https://github.com/hcristosm/BELUGA)** reúne num só lugar os mapeamentos de risco feitos por estados e prefeituras, ao lado dos da CPRM/SGB.
 - **[KRILL](https://github.com/hcristosm/KRILL)** é o esqueleto que eles têm em comum: gerar dados, conferir e publicar sem servidor e sem perder o que já está no ar.
 
+Fora da geologia, o **[VAQUITA](https://github.com/hcristosm/VAQUITA)** procura asteroides fracos demais para aparecer em uma única imagem.
+
 ## sobre
 
 Escrevo quase tudo em Python. No lado geo, GeoPandas e GeoPackage sobre dado público, como os setores de risco da CPRM/SGB e os mapeamentos municipais por trás do ORCA e do BELUGA. No lado de visão computacional, pipelines em OpenCV (bordas Canny, filtros de contorno, rastreamento quadro a quadro) da minha pesquisa de mestrado sobre monitoramento de encostas. Ultimamente também um pouco de engenharia reversa, lendo a ferramenta de Windows de um fabricante para o meu teclado funcionar no Linux. Escrevo testes onde a lógica justifica e confiro os resultados contra o dado de referência ou contra um modelo independente como o SAM 2, porque não confio nos meus números até outra coisa concordar com eles. Ainda estou aprendendo boa parte disso no caminho.
@@ -59,6 +61,17 @@ Se você conhece um mapeamento de risco aberto de um estado ou de uma prefeitura
 </picture>
 
 O que sustenta os outros dois por baixo, como o krill na cadeia das baleias. É um modelo de projeto, sem nada de geologia: um pipeline em Python que gera arquivos estáticos e os publica no GitHub Pages, com cliente HTTP que aguenta fonte instável e uma guarda que recusa publicar menos do que já está no ar. Ela existe porque, mais de uma vez, um deploy apagou o site e terminou como se tivesse dado certo. Serve de base para os meus projetos de dados e para quem quiser começar um igual.
+
+## asteroides: VAQUITA
+
+**[VAQUITA](https://github.com/hcristosm/VAQUITA)** &nbsp;·&nbsp; *Vendor-Agnostic QUick Image Tracker for Asteroids* &nbsp;·&nbsp; <samp>rust, gpu, astronomia</samp>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./vaquita-dark.svg">
+  <img align="right" src="./vaquita-light.svg" alt="Uma vaquita em ASCII nadando">
+</picture>
+
+Encontrar asteroides fracos demais para aparecer em uma única imagem. A vaquita é o menor dos cetáceos e um dos mais difíceis de ver, e o projeto procura coisas assim no céu: testa muitas trajetórias possíveis, desloca uma sequência de imagens ao longo de cada uma e soma tudo, até que o que se perdia no ruído de cada foto apareça na soma. A técnica se chama *synthetic tracking* e pede muita conta, por isso o VAQUITA é feito para rodar em placa de vídeo de qualquer fabricante, em computador comum. O que ele entrega são candidatos para alguém revisar, nunca descobertas.
 
 ## outros projetos
 

@@ -17,6 +17,8 @@ A geologist who got curious about code. I have mapped geological risk areas myse
 - **[BELUGA](https://github.com/hcristosm/BELUGA)** brings the risk maps made by states and cities into one place, next to the CPRM/SGB ones.
 - **[KRILL](https://github.com/hcristosm/KRILL)** is the skeleton they share: generate data, check it and publish with no server and without losing what is already online.
 
+Outside geology, **[VAQUITA](https://github.com/hcristosm/VAQUITA)** looks for asteroids too faint to show up in any single image.
+
 ## about
 
 I write mostly Python. On the geo side, GeoPandas and GeoPackage over public data, like the CPRM/SGB risk sectors and the city risk maps behind ORCA and BELUGA. On the vision side, OpenCV pipelines (Canny edges, contour filters, frame by frame tracking) from my master's research on slope monitoring. Lately also some reverse engineering, reading a vendor's Windows tool so my keyboard works on Linux. I keep tests where the logic is worth it and check results against ground truth or an independent baseline like SAM 2, because I do not trust my own numbers until something else agrees with them. Still learning a lot of this as I go.
@@ -59,6 +61,17 @@ If you know an open risk map from a state or a city, that is the most useful thi
 </picture>
 
 What the other two stand on, like krill in a whale's food chain. It is a project template with no geology in it: a Python pipeline that builds static files and publishes them to GitHub Pages, with an HTTP client that copes with flaky sources and a guard that refuses to publish less than what is already online. The guard exists because, more than once, a deploy wiped the site and still finished as if all went well. It is the base for my data projects and for anyone who wants to start one like them.
+
+## asteroids: VAQUITA
+
+**[VAQUITA](https://github.com/hcristosm/VAQUITA)** &nbsp;·&nbsp; *Vendor-Agnostic QUick Image Tracker for Asteroids* &nbsp;·&nbsp; <samp>rust, gpu, astronomy</samp>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./vaquita-dark.svg">
+  <img align="right" src="./vaquita-light.svg" alt="An ASCII vaquita swimming">
+</picture>
+
+Find asteroids too faint to show up in any single image. The vaquita is the smallest of the cetaceans and one of the hardest to spot, and the project looks for things like that in the sky: it tests many possible trajectories, shifts a sequence of images along each one and adds everything up, until what was lost in the noise of each picture shows up in the sum. The technique is called synthetic tracking and takes a lot of computing, so VAQUITA is built to run on graphics cards from any vendor, on an ordinary computer. What it delivers are candidates for someone to review, never discoveries.
 
 ## other projects
 

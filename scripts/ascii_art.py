@@ -59,6 +59,13 @@ SCENES = {
                                    "w0": "#1f2328", "w1": "#32383f", "w2": "#59636e"},
                           "light": {"d0": "#6e1606", "d1": "#a40e26", "d2": "#d1242f", "d3": "#fa4549",
                                     "w0": "#010409", "w1": "#1f2328", "w2": "#32383f"}}),
+    # vaquita é cinza de barriga clara, com o olho e os lábios escuros
+    "vaquita": dict(cols=73, rows=25, x_range=(-1.10, 0.92), y_center=0.05, period=1.4, n=32,
+                    bubbles=7, cheap_swap=True, white_ink=(0.08, 0.5),
+                    colors={"dark": {"d0": "#424a53", "d1": "#656d76", "d2": "#8c959f", "d3": "#afb8c1",
+                                     "w0": "#d1d9e0", "w1": "#eef1f4", "w2": "#ffffff"},
+                            "light": {"d0": "#1f2328", "d1": "#454c54", "d2": "#59636e", "d3": "#7d8590",
+                                      "w0": "#8c959f", "w1": "#a3adb8", "w2": "#afb8c1"}}),
 }
 STROKES = 2  # batidas de cauda por volta da animação
 
